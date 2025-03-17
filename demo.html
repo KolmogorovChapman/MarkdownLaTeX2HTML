@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertir LaTeX a HTML</title>
+    <script type="text/javascript" async 
+      src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-AMS_HTML">
+    </script>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+        textarea { width: 80%; height: 100px; margin-bottom: 10px; }
+        button { padding: 10px 20px; font-size: 16px; }
+        #output { margin-top: 20px; padding: 10px; border: 1px solid #ccc; min-height: 50px; }
+    </style>
+</head>
+<body>
+    <h2>Convertir LaTeX a HTML</h2>
+    <textarea id="input" placeholder="Escribe una ecuación en LaTeX, por ejemplo: Y = \beta_0 + \beta_1 X_1"></textarea>
+    <br>
+    <button onclick="convertToHtml()">Convertir</button>
+    <div id="output"></div>
+
+    <script>
+        function convertToHtml() {
+            let inputText = document.getElementById("input").value;
+            document.getElementById("output").innerHTML = "\\[" + inputText + "\\]";
+            MathJax.Hub.Queue(["Typeset", MathJax.Hub, "output"]);
+        }
+    </script>
+</body>
+</html>
